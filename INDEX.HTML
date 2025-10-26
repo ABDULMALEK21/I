@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>نعومة — متجر العناية بالبشرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#f39c12;
+  --muted:#f6f6f7;
+  --text:#222;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#fff;color:var(--text);direction:rtl;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* header */
+.header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #eee;background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,0.05);}
+.brand{font-weight:700;color:var(--accent);font-size:22px}
+.icon-btn{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:0.2s;}
+.icon-btn:hover{background:var(--muted);}
+.search{display:flex;gap:8px;align-items:center}
+.search input{border:1px solid #eee;background:var(--muted);padding:8px 10px;border-radius:12px;min-width:120px;transition:0.2s;}
+.search input:focus{outline:none;border-color:var(--accent);}
+
+/* sidebar */
+.sidebar{position:fixed;top:0;right:-260px;width:260px;height:100%;background:white;box-shadow:-4px 0 18px rgba(0,0,0,0.1);transition: right 0.3s ease;z-index:100;padding-top:60px;display:flex;flex-direction:column;gap:12px;}
+.sidebar.open{right:0;}
+.sidebar a{text-decoration:none;color:var(--text);font-weight:600;padding:12px 20px;transition:background 0.2s;border-radius:8px;}
+.sidebar a:hover{background:var(--muted);}
+.sidebar-close{position:absolute;top:16px;left:16px;font-size:24px;cursor:pointer}
+
+/* slider */
+.slider {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 80vh;
+}
+.slides{
+  display:flex;
+  transition:transform 0.5s ease;
+  height: 100%;
+}
+.slide{
+  min-width:100%;
+  height: 100%;
+  user-select:none;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.5s ease-in-out;
+}
+.dots{text-align:center;margin-top:12px;position:absolute;bottom:20px;width:100%;}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ddd;margin:0 5px;cursor:pointer;transition:0.3s}
+.dot.active{background:var(--accent);}
+
+/* زر ثابت في منتصف الصورة */
+.slider .shop-now-btn{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:linear-gradient(90deg,#f39c12,#e67e22);
+  color:white;font-weight:700;padding:16px 40px;font-size:18px;border:none;border-radius:50px;
+  cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.15);text-decoration:none;transition:all 0.3s ease; z-index:10;
+}
+.slider .shop-now-btn:hover{
+  transform:translate(-50%,-50%) translateY(-3px);
+  box-shadow:0 12px 28px rgba(0,0,0,0.25);
+}
+
+/* product groups */
+.product-groups{
+  padding:40px 16px;
+}
+.product-groups h2{
+  text-align:center;margin-bottom:24px;color:var(--accent);font-size:24px;
+}
+.product-groups .gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:20px;
+}
+.product-groups .product img{
+  width:100%;
+  border-radius:12px;
+  object-fit:cover;
+  transition:0.3s;
+}
+.product-groups .product img:hover{
+  transform:scale(1.05);
+}
+.product-groups .shop-now-btn{
+  background:linear-gradient(90deg,#f39c12,#e67e22);
+  color:white;
+  font-weight:600;
+  padding:10px 20px;
+  border-radius:50px;
+  text-align:center;
+  display:block;
+  text-decoration:none;
+  transition:0.3s;
+}
+.product-groups .shop-now-btn:hover{
+  background:#e67e22;
+  transform:translateY(-3px);
+}
+
+/* footer */
+.footer{
+  background:#f6f6f7;
+  padding:40px 16px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:20px;
+}
+.footer .column{
+  flex:1 1 220px;
+}
+.footer h4{margin-bottom:16px;color:var(--accent);}
+.footer a{display:block;text-decoration:none;color:var(--text);margin-bottom:8px;}
+.footer input[type="email"]{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  margin-bottom:12px;
+}
+.footer button{
+  padding:10px 16px;
+  background:var(--accent);
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.footer button:hover{background:#e67e22;}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button id="menuBtn" class="icon-btn" aria-label="القائمة">&#9776;</button>
+    <div class="brand">نعومة</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="search">
+      <input placeholder="ابحث عن منتج أو مكوّن" aria-label="بحث" />
+    </div>
+    <button class="icon-btn" aria-label="حساب">&#128100;</button>
+  </div>
+</header>
+
+<div id="sidebar" class="sidebar">
+  <span class="sidebar-close" id="sidebarClose">&times;</span>
+  <a href="index.html">الرئيسية</a>
+  <a href="store.html">المتجر</a>
+  <a href="contact.html">اتصل بنا</a>
+  <a href="about.html">عن نعومة نعومتك</a>
+  <a href="privacy.html">سياسة الخصوصية</a>
+  <a href="return.html">سياسات الاسترجاع</a>
+  <a href="payment.html">الدفع</a>
+  <a href="all-products.html">كل المنتجات</a>
+  <a href="creams.html">كريمات</a>
+  <a href="serums.html">سيرومات</a>
+  <a href="cleaners.html">منظفات</a>
+  <a href="sunscreen.html">واقي شمس</a>
+</div>
+
+<main>
+  <!-- slider -->
+  <div class="slider">
+    <div class="slides">
+      <div class="slide"></div>
+      <div class="slide"></div>
+      <div class="slide"></div>
+      <div class="slide"></div>
+    </div>
+    <div class="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+    <a href="#" class="shop-now-btn" id="shopNowBtn">تسوق الآن</a>
+  </div>
+
+  <!-- product groups -->
+  <section class="product-groups">
+    <h2>مجموعات المنتجات</h2>
+    <div class="gallery">
+      <div class="product">
+        <img src="https://i.postimg.cc/Y0XNVmDr/Chat-GPT-Image-26-aktwbr-2025-10-36-10-s.png" alt="كريمات">
+        <a href="creams.html" class="shop-now-btn">تسوق كريمات</a>
+      </div>
+      <div class="product">
+        <img src="https://i.postimg.cc/wBWM8ccm/9044a1dc-0677-4158-a31e-594ad66a90fe.png" alt="سيرومات">
+        <a href="serums.html" class="shop-now-btn">تسوق سيرومات</a>
+      </div>
+      <div class="product">
+        <img src="https://i.postimg.cc/Px44k7VK/fbc7eac9-e6ee-4e8e-8b37-853ce651f83c.png" alt="منظفات">
+        <a href="cleaners.html" class="shop-now-btn">تسوق منظفات</a>
+      </div>
+      <div class="product">
+        <img src="https://i.postimg.cc/wvvVgVCn/07946309-3ead-4f74-85cd-6aa93e2cdd05.png" alt="واقي شمس">
+        <a href="sunscreen.html" class="shop-now-btn">تسوق واقي شمس</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="column">
+      <h4>روابط سريعة</h4>
+      <a href="index.html">الرئيسية</a>
+      <a href="store.html">المتجر</a>
+      <a href="contact.html">اتصل بنا</a>
+      <a href="about.html">عن نعومة نعومتك</a>
+    </div>
+    <div class="column">
+      <h4>سياساتنا</h4>
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="return.html">سياسات الاسترجاع</a>
+      <a href="payment.html">الدفع</a>
+    </div>
+    <div class="column">
+      <h4>اشترك بالنشرة البريدية</h4>
+      <input type="email" placeholder="أدخل بريدك الإلكتروني">
+      <button>اشترك</button>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const sidebar=document.getElementById('sidebar');
+const sidebarClose=document.getElementById('sidebarClose');
+menuBtn.addEventListener('click',()=>sidebar.classList.add('open'));
+sidebarClose.addEventListener('click',()=>sidebar.classList.remove('open'));
+document.addEventListener('click',(e)=>{if(!sidebar.contains(e.target)&&!menuBtn.contains(e.target))sidebar.classList.remove('open');});
+
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.dot');
+const shopNowBtn = document.getElementById('shopNowBtn');
+
+const slideLinks = [
+  "creams.html",
+  "serums.html",
+  "cleaners.html",
+  "sunscreen.html"
+];
+
+const slideImages = [
+  "https://i.postimg.cc/nLzXRPb7/Chat-GPT-Image-26-aktwbr-2025-10-41-47-s.png",
+  "https://i.postimg.cc/Jn9VVGyt/c13701b0-6dea-4374-b112-cc155503e425.png",
+  "https://i.postimg.cc/6pR8DvyL/709aeed9-d750-4364-8f9c-900aff895bae.png",
+  "https://i.postimg.cc/05McH9ps/Chat-GPT-Image-26-aktwbr-2025-11-21-52-s.png"
+];
+
+// preload images
+slideImages.forEach(url=>{const img=new Image(); img.src=url;});
+
+let index=0;
+function showSlide(i){
+  slides.forEach((slide, j)=>{
+    slide.style.backgroundImage = `url(${slideImages[j]})`;
+    slide.style.opacity = (j===i)?1:0;
+    slide.style.position = (j===i)?'relative':'absolute';
+  });
+  dots.forEach(d=>d.classList.remove('active'));
+  dots[i].classList.add('active');
+  shopNowBtn.href = slideLinks[i];
+}
+
+dots.forEach((dot,i)=>dot.addEventListener('click',()=>{index=i;showSlide(i);}));
+setInterval(()=>{index=(index+1)%slides.length;showSlide(index);},4000);
+showSlide(index);
+</script>
+
+</body>
+</html>
